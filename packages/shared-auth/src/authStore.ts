@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { AuthState, AuthApiService, FrontendUser } from "./types";
+import type { AuthState, AuthApiService } from "./types";
 
 export function createAuthStore(apiService: AuthApiService, storeName: string) {
   return create<AuthState>((set, get) => ({
@@ -16,10 +16,10 @@ export function createAuthStore(apiService: AuthApiService, storeName: string) {
         set({ error: error.message, isLoading: false });
       }
     },
-    register: async (email: string, password: string) => {
+    signup: async (email: string, password: string) => {
       set({ isLoading: true, error: null });
       try {
-        const result = await apiService.register(email, password);
+        const result = await apiService.signup(email, password);
         set({ user: result.user, isAuthenticated: true, isLoading: false });
       } catch (error: any) {
         set({ error: error.message, isLoading: false });

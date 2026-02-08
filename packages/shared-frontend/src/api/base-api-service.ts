@@ -177,7 +177,7 @@ export class BaseApiService {
     return response;
   }
 
-  async register(userData: {
+  async signup(userData: {
     email: string;
     password: string;
     firstName: string;
@@ -187,7 +187,7 @@ export class BaseApiService {
       accessToken: string;
       refreshToken: string;
       user: any;
-    }>("/auth/register", {
+    }>("/auth/signup", {
       method: "POST",
       body: JSON.stringify(userData),
     });

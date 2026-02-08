@@ -11,7 +11,6 @@ flybeth/
 ├── apps/
 │   ├── frontend/
 │   │   ├── admin/           # Admin dashboard (Next.js)
-│   │   ├── b2b/             # Business portal (Next.js)
 │   │   └── b2c/             # Consumer app (Next.js)
 │   └── mobile/              # React Native mobile app
 ├── packages/
@@ -28,8 +27,7 @@ flybeth/
 ### Frontend Applications
 
 - **Admin Dashboard**: `http://localhost:4000`
-- **B2B Portal**: `http://localhost:4100`
-- **B2C App**: `http://localhost:4200`
+- **B2C App**: `http://localhost:4100`
 
 ### Mobile
 
@@ -39,7 +37,7 @@ flybeth/
 ## ✨ Features
 
 - **� Admin Dashboard**: Administrative interface for platform management
-- **💼 B2B Portal**: Business-to-business booking interface
+
 - **🛍️ B2C App**: Consumer-facing booking application
 - **📱 Mobile App**: Cross-platform React Native application
 - **🔧 Shared Packages**: Reusable components, stores, and utilities
@@ -75,7 +73,6 @@ npm run dev:frontend
 # Individual frontend apps
 npm run dev:admin
 npm run dev:b2c
-npm run dev:b2b
 
 # Mobile app
 npm run dev:mobile
@@ -97,14 +94,6 @@ Next.js application for platform administration:
 - Restricted access with domain-based authentication
 - Modern dashboard with analytics and reporting
 
-### B2B Portal (`apps/frontend/b2b`)
-
-Business-to-business interface:
-
-- Corporate account management
-- Business analytics and reporting
-- Professional booking interface
-- Volume pricing and corporate features
 
 ### B2C App (`apps/frontend/b2c`)
 

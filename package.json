@@ -1,33 +1,31 @@
 {
   "name": "flybeth-monorepo",
   "version": "1.0.0",
-  "description": "B2B and B2C travel booking platform",
+  "description": "B2C travel booking platform",
   "private": true,
   "workspaces": [
     "apps/frontend/b2c",
-    "apps/frontend/b2b",
     "apps/frontend/admin",
     "apps/mobile",
     "packages/*"
   ],
   "scripts": {
     "dev": "npm run dev:frontend",
-    "dev:frontend": "concurrently \"npm run dev:admin\" \"npm run dev:b2c\" \"npm run dev:b2b\"",
+    "dev:frontend": "concurrently \"npm run dev:admin\" \"npm run dev:b2c\"",
     "dev:admin": "npm run dev --workspace=apps/frontend/admin",
     "dev:b2c": "npm run dev --workspace=apps/frontend/b2c",
-    "dev:b2b": "npm run dev --workspace=apps/frontend/b2b",
     "dev:mobile": "npm run start --workspace=apps/mobile",
     "mobile:ios": "npm run ios --workspace=apps/mobile",
     "mobile:android": "npm run android --workspace=apps/mobile",
     "mobile:web": "npm run web --workspace=apps/mobile",
     "build": "npm run build --workspaces",
-    "build:frontend": "concurrently \"npm run build --workspace=apps/frontend/admin\" \"npm run build --workspace=apps/frontend/b2c\" \"npm run build --workspace=apps/frontend/b2b\"",
+    "build:frontend": "concurrently \"npm run build --workspace=apps/frontend/admin\" \"npm run build --workspace=apps/frontend/b2c\"",
     "test": "npm run test --workspaces",
-    "test:frontend": "concurrently \"npm run test --workspace=apps/frontend/admin\" \"npm run test --workspace=apps/frontend/b2c\" \"npm run test --workspace=apps/frontend/b2b\"",
+    "test:frontend": "concurrently \"npm run test --workspace=apps/frontend/admin\" \"npm run test --workspace=apps/frontend/b2c\"",
     "lint": "npm run lint --workspaces",
     "clean": "rm -rf node_modules && npm run clean --workspaces",
     "setup": "npm install && npm install --workspaces",
-    "status": "echo '🚀 Development Servers:' && echo 'Admin Panel: http://localhost:4000' && echo 'B2C App: http://localhost:4100' && echo 'B2B App: http://localhost:4200'"
+    "status": "echo '🚀 Development Servers:' && echo 'Admin Panel: http://localhost:4000' && echo 'B2C App: http://localhost:4100'"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
@@ -41,5 +39,8 @@
   "engines": {
     "node": "~22.12.0",
     "npm": ">=10.9.0"
+  },
+  "dependencies": {
+    "react-hook-form": "^7.71.1"
   }
 }

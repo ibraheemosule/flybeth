@@ -5,7 +5,7 @@ interface TripStore {
   trips: Trip[];
   isLoading: boolean;
   error: string | null;
-  bookTrip: (data: BookingData, isB2B?: boolean) => Promise<void>;
+  bookTrip: (data: BookingData) => Promise<void>;
   getTrips: () => Promise<void>;
   clearError: () => void;
 }
@@ -15,13 +15,11 @@ export const useTripStore = create<TripStore>((set, get) => ({
   isLoading: false,
   error: null,
 
-  bookTrip: async (data: BookingData, isB2B = false) => {
+  bookTrip: async (data: BookingData) => {
     try {
-      set({ isLoading: true, error: null });
+      set((state) => ({ ...state, isLoading: true, error: null }));
       
-      const trip = isB2B 
-        ? await apiService.bookTripB2B(data)
-        : await apiService.bookTrip(data);
+      const trip = await apiService.bookTrip(data);
       
       set((state) => ({ 
         trips: [...state.trips, trip],

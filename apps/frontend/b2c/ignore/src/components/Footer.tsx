@@ -34,7 +34,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("b2b-signin")} className="text-white/70 hover:text-white transition-colors">
+                <a href="#" onClick={handleNavigation("signin")} className="text-white/70 hover:text-white transition-colors">
                   Flybeth for Business
                 </a>
               </li>

@@ -95,8 +95,8 @@ class ApiService {
     return response.data;
   }
 
-  async bookTripB2B(data: BookingData): Promise<Trip> {
-    const response = await api.post(API_ENDPOINTS.TRIPS.B2B_BOOK, data);
+  async bookTrip(data: BookingData): Promise<Trip> {
+    const response = await api.post(API_ENDPOINTS.TRIPS.BOOK, data);
     return response.data;
   }
 }

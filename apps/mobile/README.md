@@ -100,7 +100,7 @@ The mobile app is designed to connect to your external API services. Update the 
 - `POST /auth/login` - User authentication
 - `GET /trips` - Fetch user trips
 - `POST /trips/book` - Book a new trip (consumers)
-- `POST /trips/book/b2b` - Book a new trip (business users)
+
 
 ## Authentication Flow
 
@@ -112,7 +112,7 @@ The mobile app is designed to connect to your external API services. Update the 
 ## User Types
 
 - **Consumer**: Independent travelers ("Hello independent user")
-- **Business**: B2B platform users ("Hello business user")
+
 
 ## Scripts
 

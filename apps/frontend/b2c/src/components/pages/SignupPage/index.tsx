@@ -4,27 +4,36 @@ import { User, Mail, Lock, Eye, EyeOff, Plane, Home } from "lucide-react";
 import { motion } from "framer-motion";
 import { LoadingAnimation } from "../../LoadingAnimation";
 import { toast } from "sonner";
+import { useForm, Controller } from "react-hook-form";
+import apiService from "@/api-service";
+
 // Logo removed - using text instead
 
 interface SignUpPageProps {
   onNavigate: (page: string) => void;
 }
 
+type FormData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  terms: boolean;
+};
+
 export default function SignupPage({ onNavigate }: SignUpPageProps) {
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const {
+    control,
+    register,
+    handleSubmit,
+    formState: { isValid, isLoading },
+  } = useForm<FormData>();
+
   const [showPassword, setShowPassword] = useState(false);
-  const [agreeToTerms, setAgreeToTerms] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [, setIsLoading] = useState(false);
 
-  const handleSignUp = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!agreeToTerms) {
-      toast.error("Please agree to the terms and conditions");
-      return;
-    }
+  const handleSignUp = async (data: any) => {
+    //  e.preventDefault();
 
     setIsLoading(true);
 
@@ -90,21 +99,49 @@ export default function SignupPage({ onNavigate }: SignUpPageProps) {
           </div>
 
           {/* Sign Up Form */}
-          <form onSubmit={handleSignUp} className="space-y-5">
+          <form onSubmit={handleSubmit(handleSignUp)} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="fullName" className="text-primary">
-                Full Name
+              <Label htmlFor="firstName" className="text-primary">
+                First Name
               </Label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-accent" />
                 <Input
-                  id="fullName"
+                  id="firstName"
                   type="text"
-                  placeholder="John Doe"
+                  // placeholder="John Doe"
                   className="pl-11 h-12 border-2 focus:border-[#10b981] bg-white/50 backdrop-blur-sm"
-                  value={fullName}
-                  onChange={e => setFullName(e.target.value)}
-                  required
+                  // value={firstName}
+                  // onChange={e => setFullName(e.target.value)}
+                  // required
+
+                  {...register("firstName", {
+                    required: "First Name is required",
+                  })}
+                  placeholder="Enter your First Name"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="lastName" className="text-primary">
+                Last Name
+              </Label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-accent" />
+                <Input
+                  id="lastName"
+                  type="text"
+                  // placeholder="John Doe"
+                  className="pl-11 h-12 border-2 focus:border-[#10b981] bg-white/50 backdrop-blur-sm"
+                  // value={fullName}
+                  // onChange={e => setFullName(e.target.value)}
+                  // required
+
+                  {...register("lastName", {
+                    required: "Last Name is required",
+                  })}
+                  placeholder="Enter your Last Name"
                 />
               </div>
             </div>
@@ -120,9 +157,15 @@ export default function SignupPage({ onNavigate }: SignUpPageProps) {
                   type="email"
                   placeholder="you@example.com"
                   className="pl-11 h-12 border-2 focus:border-[#10b981] bg-white/50 backdrop-blur-sm"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  required
+                  // value={email}
+                  // required
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Invalid email address",
+                    },
+                  })}
                 />
               </div>
             </div>
@@ -138,9 +181,18 @@ export default function SignupPage({ onNavigate }: SignUpPageProps) {
                   type={showPassword ? "text" : "password"}
                   placeholder="Create a strong password"
                   className="pl-11 pr-11 h-12 border-2 focus:border-accent bg-white/50 backdrop-blur-sm"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  // value={password}
+                  // onChange={e => setPassword(e.target.value)}
                   required
+                  {...register("password", {
+                    required: "Password is required",
+                    pattern: {
+                      value:
+                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+                      message:
+                        "Password must be at least 8 characters long and include uppercase, lowercase, number and symbol",
+                    },
+                  })}
                 />
                 <button
                   type="button"
@@ -155,17 +207,26 @@ export default function SignupPage({ onNavigate }: SignUpPageProps) {
                 </button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Must be at least 8 characters with a mix of letters and numbers
+                Must be at least 8 characters long and include uppercase,
+                lowercase, number and symbol
               </p>
             </div>
 
             <div className="flex items-start space-x-2">
-              <Checkbox
-                id="terms"
-                checked={agreeToTerms}
-                onCheckedChange={checked => setAgreeToTerms(checked as boolean)}
-                className="mt-1"
+              <Controller
+                name="terms"
+                control={control}
+                render={({ field }) => (
+                  <Checkbox
+                    id="terms"
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    className="mt-1"
+                  />
+                )}
+                rules={{ required: "You must accept the terms" }}
               />
+
               <label
                 htmlFor="terms"
                 className="text-sm cursor-pointer select-none leading-tight"
@@ -193,7 +254,7 @@ export default function SignupPage({ onNavigate }: SignUpPageProps) {
               type="submit"
               className="w-full h-12 shadow-lg hover:shadow-xl transition-all text-white"
               style={{ background: "var(--gradient-blue-green)" }}
-              disabled={!fullName || !email || !password}
+              disabled={isLoading || !isValid}
             >
               <Plane className="mr-2 h-5 w-5" />
               Create Account

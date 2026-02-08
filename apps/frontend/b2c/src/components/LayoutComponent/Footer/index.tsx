@@ -57,7 +57,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#"
-                  onClick={handleNavigation("b2b-signin")}
+                  onClick={handleNavigation("signin")}
                   className="text-white/70 hover:text-white transition-colors"
                 >
                   Flybeth for Business

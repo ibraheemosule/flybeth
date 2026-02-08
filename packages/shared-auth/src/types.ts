@@ -4,7 +4,12 @@ import { create } from "zustand";
 // API Service interfaces for frontend applications
 export interface AuthApiService {
   login: (email: string, password: string) => Promise<any>;
-  register: (email: string, password: string) => Promise<any>;
+  signup: (
+    email: string,
+    password: string,
+    firstName: string,
+    lastName: string
+  ) => Promise<any>;
   logout: () => Promise<void>;
 }
 
@@ -53,7 +58,7 @@ export interface AuthState {
   isLoading: boolean;
   error: string | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string) => Promise<void>;
+  signup: (email: string, password: string) => Promise<void>;
   logout: () => void;
 }
 

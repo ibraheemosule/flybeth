@@ -4,7 +4,7 @@ import apiService from "@/api-service/index";
 // Create an adapter to match the AuthApiService interface
 const authApiAdapter: AuthApiService = {
   login: apiService.login.bind(apiService),
-  register: apiService.register.bind(apiService),
+  signup: apiService.signup.bind(apiService),
   logout: apiService.logout.bind(apiService),
 };
 
