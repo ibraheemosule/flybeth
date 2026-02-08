@@ -22,7 +22,7 @@ api.interceptors.request.use(
   },
   error => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Response interceptor for error handling
@@ -34,7 +34,7 @@ api.interceptors.response.use(
       await SecureStore.deleteItemAsync("authToken");
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export interface AuthResponse {

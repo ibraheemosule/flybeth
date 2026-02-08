@@ -94,7 +94,6 @@ Next.js application for platform administration:
 - Restricted access with domain-based authentication
 - Modern dashboard with analytics and reporting
 
-
 ### B2C App (`apps/frontend/b2c`)
 
 Consumer-facing booking application:

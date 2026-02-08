@@ -17,24 +17,36 @@ export function Footer({ onNavigate }: FooterProps) {
     <footer className="bg-gradient-to-br from-[#1e293b] to-[#0f172a] text-white py-12 px-4 relative overflow-hidden">
       {/* Glass effect overlay */}
       <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
-      
+
       <div className="container mx-auto relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
             <h4 className="mb-4">About Flybeth</h4>
             <ul className="space-y-2">
               <li>
-                <a href="#" onClick={handleNavigation("about")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("about")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   About Us
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("blogs")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("blogs")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Blog
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("signin")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("signin")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Flybeth for Business
                 </a>
               </li>
@@ -45,17 +57,29 @@ export function Footer({ onNavigate }: FooterProps) {
             <h4 className="mb-4">Products</h4>
             <ul className="space-y-2">
               <li>
-                <a href="#" onClick={handleNavigation("home")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("home")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Flights
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("home")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("home")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Hotels
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("deals")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("deals")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Deals
                 </a>
               </li>
@@ -66,22 +90,38 @@ export function Footer({ onNavigate }: FooterProps) {
             <h4 className="mb-4">Support</h4>
             <ul className="space-y-2">
               <li>
-                <a href="#" onClick={handleNavigation("help")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("help")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Help Center
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("help")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("help")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Contact Us
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("refund-policy")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("refund-policy")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Refund Policy
                 </a>
               </li>
               <li>
-                <a href="#" onClick={handleNavigation("terms")} className="text-white/70 hover:text-white transition-colors">
+                <a
+                  href="#"
+                  onClick={handleNavigation("terms")}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
                   Terms & Conditions
                 </a>
               </li>

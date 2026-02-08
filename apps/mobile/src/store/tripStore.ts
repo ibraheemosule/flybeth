@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { apiService, Trip, BookingData } from '../services/api';
+import { create } from "zustand";
+import { apiService, Trip, BookingData } from "../services/api";
 
 interface TripStore {
   trips: Trip[];
@@ -17,20 +17,20 @@ export const useTripStore = create<TripStore>((set, get) => ({
 
   bookTrip: async (data: BookingData) => {
     try {
-      set((state) => ({ ...state, isLoading: true, error: null }));
-      
+      set(state => ({ ...state, isLoading: true, error: null }));
+
       const trip = await apiService.bookTrip(data);
-      
-      set((state) => ({ 
+
+      set(state => ({
         trips: [...state.trips, trip],
         isLoading: false,
-        error: null
+        error: null,
       }));
     } catch (error: any) {
-      const errorMessage = error.response?.data?.error || 'Booking failed';
-      set({ 
-        error: errorMessage, 
-        isLoading: false 
+      const errorMessage = error.response?.data?.error || "Booking failed";
+      set({
+        error: errorMessage,
+        isLoading: false,
       });
       throw error;
     }
@@ -40,16 +40,17 @@ export const useTripStore = create<TripStore>((set, get) => ({
     try {
       set({ isLoading: true, error: null });
       const trips = await apiService.getTrips();
-      set({ 
-        trips, 
+      set({
+        trips,
         isLoading: false,
-        error: null 
+        error: null,
       });
     } catch (error: any) {
-      const errorMessage = error.response?.data?.error || 'Failed to fetch trips';
-      set({ 
-        error: errorMessage, 
-        isLoading: false 
+      const errorMessage =
+        error.response?.data?.error || "Failed to fetch trips";
+      set({
+        error: errorMessage,
+        isLoading: false,
       });
     }
   },
